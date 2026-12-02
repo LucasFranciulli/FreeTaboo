@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreeTaboo</title>
+  <meta name="description" content="A free, browser-based Taboo-style word guessing game.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1>FreeTaboo</h1>
+      <div class="score" aria-live="polite">
+        <span>Correct: <strong id="correct">0</strong></span>
+        <span>Skipped: <strong id="skipped">0</strong></span>
+      </div>
+    </header>
+
+    <section class="timer-panel">
+      <div id="timer" class="timer" aria-live="off">60</div>
+      <div class="timer-controls">
+        <label for="seconds">Seconds per round</label>
+        <div class="seconds-row">
+          <button type="button" class="btn small" id="minus" aria-label="Decrease time by 10 seconds">−10</button>
+          <input type="number" id="seconds" min="5" max="600" step="5" value="60">
+          <button type="button" class="btn small" id="plus" aria-label="Increase time by 10 seconds">+10</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="card" aria-live="polite">
+      <div class="card-word" id="word">Press Start</div>
+      <div class="card-divider">Don't say</div>
+      <ul class="card-taboo" id="taboo">
+        <li>—</li><li>—</li><li>—</li><li>—</li><li>—</li>
+      </ul>
+    </section>
+
+    <section class="actions">
+      <button type="button" class="btn primary" id="start">Start</button>
+      <button type="button" class="btn success" id="correct-btn" disabled>Correct ✓</button>
+      <button type="button" class="btn warn" id="skip" disabled>Skip ↷</button>
+      <button type="button" class="btn ghost" id="reset">Reset</button>
+    </section>
+
+    <p class="hint">Keyboard: <kbd>Space</kbd> start/pause · <kbd>Enter</kbd> correct · <kbd>S</kbd> skip</p>
+  </main>
+
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
